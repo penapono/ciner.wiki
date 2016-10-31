@@ -1,0 +1,43 @@
+# Welcome to the ciner wiki!
+# Basic Setup
+
+## Preparação do Ambiente de Desenvolvimento
+
+``` BASH
+rvm install ruby-2.3.1
+rvm use 2.3.1
+rvm use 2.3.1 gemset create ciner
+rvm use 2.3.1@ciner
+gem install bundler
+bundle install
+```
+
+## Banco de Dados da Aplicação
+
+### database.yml (Arquivo de configuração do Banco de Dados)
+
+``` YAML
+default: &default
+  adapter: mysql2
+  encoding: utf8
+  host: localhost
+  username: root
+  password:
+  timeout: 5000
+
+test:
+  <<: *default
+  database: ciner_test
+
+development:
+  <<: *default
+  database: ciner_development
+
+production:
+  <<: *default
+  database: ciner_production
+```
+
+### Criar, inicializar e popular banco inicial:
+
+`rake db:drop db:create db:migrate db:seed`
