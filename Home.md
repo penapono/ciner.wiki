@@ -48,7 +48,7 @@ production:
 
 crontab -r
 
-whenever --update-crontab
+RAILS_ENV=production bundle exec whenever --update-crontab
 
 crontab -l
 
