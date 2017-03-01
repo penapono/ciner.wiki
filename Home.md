@@ -46,6 +46,8 @@ production:
 
 ```bash
 
+cd /apps/ciner/app/current
+
 crontab -r
 
 RAILS_ENV=production bundle exec whenever --update-crontab
