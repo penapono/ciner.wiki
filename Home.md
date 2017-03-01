@@ -41,3 +41,15 @@ production:
 ### Criar, inicializar e popular banco inicial:
 
 `rake db:drop db:create db:migrate db:seed`
+
+### Depois do deploy
+
+```bash
+
+crontab -r
+
+whenever --update-crontab
+
+crontab -l
+
+```
