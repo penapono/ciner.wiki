@@ -4,10 +4,10 @@
 ## Preparação do Ambiente de Desenvolvimento
 
 ``` BASH
-rvm install ruby-2.3.1
-rvm use 2.3.1
-rvm use 2.3.1 gemset create ciner
-rvm use 2.3.1@ciner
+rvm install ruby-2.4.0
+rvm use 2.4.0
+rvm use 2.4.0 gemset create ciner
+rvm use 2.4.0@ciner
 gem install bundler
 bundle install
 ```
