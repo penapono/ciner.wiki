@@ -80,7 +80,7 @@ crontab -l
 
 ```bash
 
-mysqldump -h"45.55.81.37" -u root -p'3chzSMys' ciner > ~/projects/pnaponoceno/ciner/dump.sql
+mysqldump -h"45.55.81.37" -u root -p'3chzSMys' ciner > ~/projects/pnaponoceno/ciner/dump.sql &
 
 rake db:drop db:create db:migrate DISABLE_DATABASE_ENVIRONMENT_CHECK=1
 
