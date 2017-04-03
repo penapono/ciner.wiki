@@ -88,3 +88,11 @@ mysql -u root ciner_development < dump.sql
 
 ```
 
+### Ver production log
+
+```bash
+tail -f /apps/ciner/app/current/log/production.log
+```
+
+
+
