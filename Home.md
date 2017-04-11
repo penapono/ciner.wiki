@@ -102,3 +102,9 @@ Visit.where(action: 'show').where("controller like ?", "%movies%").each do |visi
 end
 ```
 
+```RUBY
+Visit.where(action: 'show').where("controller like ?", "%serie%").each do |visit|
+  visit.destroy unless Serie.where(id: visit.resource_id).any?
+end
+```
+
