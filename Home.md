@@ -94,5 +94,11 @@ mysql -u root ciner_development < dump.sql
 tail -f /apps/ciner/app/current/log/production.log
 ```
 
+### Clean visits
 
+```RUBY
+Visit.where(action: 'show').where("controller like ?", "%movies%").each do |visit|
+  visit.destroy unless Movie.where(id: visit.resource_id).any?
+end
+```
 
