@@ -16,6 +16,8 @@ bundle install
 
 ### database.yml (Arquivo de configuração do Banco de Dados)
 
+#### Desenvolvimento
+
 ``` YAML
 default: &default
   adapter: mysql2
@@ -36,6 +38,18 @@ development:
 production:
   <<: *default
   database: ciner_production
+```
+
+#### Produção
+
+```YAML
+production:
+  adapter: mysql2
+  encoding: utf8
+  database: ciner
+  username: root
+  password: 3chzSMys
+  timeout: 5000
 ```
 
 ### Criar, inicializar e popular banco inicial:
