@@ -1,8 +1,20 @@
-Conta pastas em diretório
+### Dez maiores arquivos 
+
+du -hsx * | sort -rh | head -10
+
+ou 
+
+du -a /var | sort -n -r | head -n 10
+
+### Zipar pasta
+
+zip -r archive_name.zip folder_to_compress
+
+### Conta pastas em diretório
 
 ls -lR | grep ^d | wc -l
 
-Tamanho total do diretório
+### Tamanho total do diretório
 
 du -csh
 
@@ -20,7 +32,7 @@ end
 
 Movie.where(id: (1..100000)).count
 
-  # puts "Não achei o #{id}" if Movie.where(id: id).blank?
+puts "Não achei o #{id}" if Movie.where(id: id).blank?
 
 
 (Movie.where("id >= 2766749 AND id <= 4069370").count) == (Movie.all.count)
