@@ -1,0 +1,1 @@
+pg_dump -h"HOST" -p PORTA -U "USUARIO" BANCO > output.sql
