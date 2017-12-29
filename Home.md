@@ -98,11 +98,14 @@ tail -f /apps/ciner/app/current/log/production.log
 Visit.where(action: 'show').where("controller like ?", "%movies%").each do |visit|
   visit.destroy unless Movie.where(id: visit.resource_id).any?
 end
-```
 
-```RUBY
 Visit.where(action: 'show').where("controller like ?", "%serie%").each do |visit|
   visit.destroy unless Serie.where(id: visit.resource_id).any?
 end
+
+Visit.where(action: 'show').where("controller like ?", "%professional%").each do |visit|
+  visit.destroy unless Professional.where(id: visit.resource_id).any?
+end
+
 ```
 
