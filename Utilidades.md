@@ -6,11 +6,16 @@ Sitemap
 
 https://www.xml-sitemaps.com/
 
-Robots.txt
+Sitemap generator for rails
 
+https://github.com/kjvarga/sitemap_generator
+
+Robots.txt
+```
 User-agent: *
 Allow: /
 Sitemap: https://ciner.com.br/sitemap.xml.gz
+```
 
 Analytics
 
