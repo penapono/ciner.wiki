@@ -1,4 +1,4 @@
-`
+```
 = paginator.render do
   %nav.pagination{"aria-label" => "pager", :role => "navigation"}
     .text-center
@@ -30,4 +30,4 @@
               %span.last
                 = link_to_unless current_page.last?, t('views.pagination.last').html_safe, url, remote: remote
 
-`
+```
