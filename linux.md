@@ -38,3 +38,4 @@ puts "Não achei o #{id}" if Movie.where(id: id).blank?
 (Movie.where("id >= 2766749 AND id <= 4069370").count) == (Movie.all.count)
 
   4069370 - 2766749
+
