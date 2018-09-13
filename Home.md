@@ -10,8 +10,8 @@ rvm use 2.5.1 gemset create ciner
 rvm use 2.5.1@ciner
 gem install bundler
 sudo apt-get update
-sudo apt-get install libmagickcore-dev
-sudo apt-get install libmagickwand-dev
+sudo apt-get install -y libmagickcore-dev
+sudo apt-get install -y libmagickwand-dev
 bundle install
 ```
 
