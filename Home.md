@@ -4,10 +4,10 @@
 ## Preparação do Ambiente de Desenvolvimento
 
 ``` BASH
-rvm install ruby-2.4.0
-rvm use 2.4.0
-rvm use 2.4.0 gemset create ciner
-rvm use 2.4.0@ciner
+rvm install ruby-2.5.1
+rvm use 2.5.1
+rvm use 2.5.1 gemset create ciner
+rvm use 2.5.1@ciner
 gem install bundler
 sudo apt-get update
 sudo apt-get install libmagickcore-dev
