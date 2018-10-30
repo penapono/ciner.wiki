@@ -1,3 +1,7 @@
+### Limpar arquivo
+
+echo "$(tail -1000 some.log)" > some.log
+
 ### Dez maiores arquivos 
 
 du -hsx * | sort -rh | head -10
