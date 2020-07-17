@@ -1,0 +1,141 @@
+```
+# frozen_string_literal: true
+
+module ::BaseController
+  extend ActiveSupport::Concern
+
+  # def resource
+  # end
+
+  # def resource_title
+  # end
+
+  # def index_path
+  # end
+
+  # def show_path
+  # end
+
+  FIND_ACTIONS = %i[show edit update destroy].freeze
+
+  BASE_HELPER_METHODS = %i[breadcrumbs javascript stylesheet].freeze
+
+  included do
+    helper_method BASE_HELPER_METHODS
+
+    # helper methods
+
+    def javascript
+      "views/#{controller_path}/#{action_name}"
+    end
+
+    def stylesheet
+      "views/#{controller_path}/#{action_name}"
+    end
+
+    def index; end
+
+    def query
+      @results = resource.class.search(nil, params.fetch(:search, ''))
+    end
+
+    def new; end
+
+    def create
+      if created?
+        redirect_to_index_with_success
+      else
+        render_new_with_error
+      end
+    end
+
+    def show; end
+
+    def edit; end
+
+    def update
+      if updated?
+        redirect_to_show_with_success
+      else
+        render_edit_with_error
+      end
+    end
+
+    def destroy
+      if destroyed?
+        redirect_to_index_with_success
+      else
+        redirect_to_index_with_error
+      end
+    end
+
+    private
+
+    # custom actions
+
+    def created?
+      resource.save
+    end
+
+    def updated?
+      resource.update(resource_params)
+    end
+
+    def destroyed?
+      resource.destroy
+    end
+
+    def redirect_to_index_with_success
+      redirect_to index_path, notice: full_success_flash
+    end
+
+    def redirect_to_show_with_success
+      redirect_to show_path, notice: full_success_flash
+    end
+
+    def redirect_to_index_with_error
+      redirect_to index_path, alert: full_error_flash
+    end
+
+    def render_new_with_error
+      flash.now[:alert] = full_error_flash
+      render :new
+    end
+
+    def render_edit_with_error
+      flash.now[:alert] = full_error_flash
+      render :edit
+    end
+
+    def full_success_flash
+      format(t(".done"), title: resource_title)
+    end
+
+    def full_error_flash
+      error = resource.errors.full_messages.join(", ")
+      format(t(".fail"), title: resource_title, error: error)
+    end
+
+    def render_json_success
+      render json: { status: 'ok' }
+    end
+
+    def render_json_error
+      render json: { status: 'error' }
+    end
+
+    def has_resource?
+      resource&.id
+    end
+
+    def load_resource(resource, params)
+      resource.class.find(params[:id])
+    end
+  end
+
+  def find_action?
+    FIND_ACTIONS.include?(action_name.to_sym)
+  end
+end
+
+```
